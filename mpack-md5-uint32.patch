@@ -1,0 +1,26 @@
+UINT4 is unsigned long, 64 bits on LP64: the MD5 rotations then carry high
+bits and every Content-MD5 mpack writes or munpack checks is wrong. From
+Debian 01_legacy.patch.
+
+diff -urNp mpack-1.6.orig/md5.h mpack-1.6/md5.h
+--- mpack-1.6.orig/md5.h	2003-07-21 22:35:31.000000000 +0200
++++ mpack-1.6/md5.h	2026-12-01 15:07:59.570986397 +0100
+@@ -34,14 +34,16 @@ The following makes PROTOTYPES default t
+ #define PROTOTYPES 0
+ #endif
+ 
++#include <stdint.h>
++
+ /* POINTER defines a generic pointer type */
+ typedef unsigned char *POINTER;
+ 
+ /* UINT2 defines a two byte word */
+-typedef unsigned short int UINT2;
++typedef uint16_t UINT2;
+ 
+ /* UINT4 defines a four byte word */
+-typedef unsigned long int UINT4;
++typedef uint32_t UINT4;
+ 
+ /* PROTO_LIST is defined depending on how PROTOTYPES is defined above.
+ If using PROTOTYPES, then PROTO_LIST returns the list, otherwise it

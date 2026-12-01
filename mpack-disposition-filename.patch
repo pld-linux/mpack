@@ -1,0 +1,18 @@
+getDispositionFilename() looked for ";" after "filename", so the name in
+Content-Disposition was never used and parts were saved as partN. From
+Debian 01_legacy.patch.
+
+diff -urNp mpack-1.6.orig/decode.c mpack-1.6/decode.c
+--- mpack-1.6.orig/decode.c	2026-12-01 15:07:09.857916875 +0100
++++ mpack-1.6/decode.c	2026-12-01 15:07:59.687369221 +0100
+@@ -571,8 +571,8 @@ getDispositionFilename(char *disposition
+ 	SkipWhitespace(&disposition);
+ 	if (!disposition) return 0;
+ 
+-	/* If we're looking at a ";", we found what we're looking for */
+-	if (*disposition++ == ';') break;
++	/* If we're looking at a "=", we found what we're looking for */
++	if (*disposition++ == '=') break;
+     }
+ 
+     SkipWhitespace(&disposition);
